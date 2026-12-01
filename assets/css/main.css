@@ -1606,27 +1606,27 @@ p {
 }
 
 .parent-pageid-26 .nydla-band__inner {
-	max-width: 78rem;
+	max-width: min(96rem, calc(100vw - 3rem));
 }
 
 .nydla-event-banner {
-	background: linear-gradient(180deg, #101c2e 0%, #1a2d45 48%, var(--nydla-mist) 100%);
-	padding: 1.5rem max(1.5rem, calc((100% - 78rem) / 2));
+	background: var(--nydla-mist);
+	padding: 1.15rem max(1.25rem, calc((100% - min(96rem, calc(100vw - 3rem))) / 2)) 0.25rem;
 }
 
 .nydla-event-banner img {
 	display: block;
 	width: 100%;
-	max-width: 78rem;
-	max-height: min(30vh, 18.5rem);
+	max-width: min(96rem, calc(100vw - 3rem));
+	max-height: min(28vh, 17rem);
 	height: auto;
 	margin-inline: auto;
 	object-fit: contain;
 	object-position: center;
 	border: 0;
 	border-radius: 0.45rem;
-	background: #0b1522;
-	box-shadow: 0 18px 40px rgba(8, 16, 28, 0.35);
+	background: #0f1b2c;
+	box-shadow: 0 16px 36px rgba(8, 16, 28, 0.22);
 }
 
 .nydla-event-detail {
@@ -1675,10 +1675,10 @@ p {
 
 .nydla-event-detail__intro {
 	display: grid;
-	grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
-	gap: 1.75rem 2.5rem;
-	align-items: start;
-	margin: 0 0 0.5rem;
+	grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.75fr);
+	gap: 1.75rem 2rem;
+	align-items: stretch;
+	margin: 0 0 0.75rem;
 }
 
 .nydla-event-detail__intro-copy .nydla-lead {
