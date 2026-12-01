@@ -605,7 +605,15 @@ p {
 }
 
 .nydla-band {
-	padding: 5.5rem 0;
+	padding: 4.5rem 0;
+}
+
+.parent-pageid-26 .nydla-band {
+	padding: 3.25rem 0;
+}
+
+.parent-pageid-26 .nydla-band + .nydla-band {
+	padding-top: 2.75rem;
 }
 
 .nydla-band--mist {
@@ -1591,61 +1599,102 @@ p {
 	}
 }
 
-/* Event detail pages */
+/* Event detail pages — children of Events (parent-pageid-26) */
+.parent-pageid-26 .entry-header,
+.parent-pageid-26 .entry-title {
+	display: none;
+}
+
 .nydla-event-banner {
-	background: #eef2f6;
-	padding: 1.25rem 1.5rem 0;
+	background: linear-gradient(180deg, var(--nydla-mist), #fff);
+	padding: 0 clamp(0.75rem, 2vw, 1.5rem);
 }
 
 .nydla-event-banner img {
 	display: block;
 	width: 100%;
-	max-width: var(--nydla-wide);
+	max-width: 85rem;
 	height: auto;
-	aspect-ratio: 16 / 9;
-	object-fit: contain;
-	object-position: center;
 	margin-inline: auto;
-	border: 1px solid rgba(19, 35, 58, 0.08);
+	border: 0;
+	border-bottom: 1px solid rgba(19, 35, 58, 0.08);
 	background: #fff;
 }
 
+.nydla-event-detail {
+	max-width: var(--nydla-wide);
+}
+
 .nydla-event-detail > h1 {
-	margin: 0 0 0.5rem;
+	margin: 0 0 0.45rem;
+	max-width: 46rem;
 }
 
 .nydla-event-detail__meta {
-	margin: 0 0 1.75rem !important;
+	margin: 0 0 1.25rem !important;
 	color: var(--nydla-steel);
 	font-weight: 600;
 }
 
+.nydla-event-detail__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 1.5rem;
+}
+
+.nydla-event-detail__chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.45rem 0.8rem;
+	border: 1px solid rgba(58, 79, 106, 0.22);
+	background: #fff;
+	color: var(--nydla-navy);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
 .nydla-event-detail .nydla-lead {
-	margin: 0 0 1.25rem;
+	margin: 0 0 1.1rem;
+	max-width: 46rem;
 }
 
 .nydla-event-detail > p {
 	margin: 0 0 1rem;
 	color: var(--nydla-steel);
 	line-height: 1.65;
-	max-width: 42rem;
+	max-width: 46rem;
 }
 
-.nydla-event-detail > h2 {
-	margin: 2.25rem 0 0.75rem;
+.nydla-event-detail > h2,
+.nydla-event-detail__section-title {
+	margin: 2.25rem 0 0.55rem;
+}
+
+.nydla-event-detail__section-lead {
+	margin: 0 0 1.25rem;
+	color: var(--nydla-steel);
+	max-width: 42rem;
 }
 
 .nydla-event-detail__cards {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1rem;
-	margin: 2rem 0 0;
+	gap: 1.15rem;
+	margin: 1.15rem 0 0;
+}
+
+.nydla-event-detail__cards--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .nydla-event-detail__card {
-	padding: 1.15rem 1.2rem;
+	padding: 1.25rem 1.3rem;
 	border-top: 2px solid var(--nydla-amber);
-	background: rgba(255, 255, 255, 0.72);
+	background: #fff;
+	box-shadow: 0 8px 22px rgba(19, 35, 58, 0.05);
 }
 
 .nydla-event-detail__card h3 {
@@ -1661,11 +1710,62 @@ p {
 	line-height: 1.55;
 }
 
+.nydla-event-detail__speakers {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.35rem;
+	margin: 1.35rem 0 0;
+}
+
+.nydla-event-speaker {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border: 1px solid rgba(19, 35, 58, 0.08);
+	overflow: hidden;
+	min-height: 100%;
+}
+
+.nydla-event-speaker__photo {
+	margin: 0;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background: #13233a;
+}
+
+.nydla-event-speaker__photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 18%;
+}
+
+.nydla-event-speaker__body {
+	padding: 1rem 1.05rem 1.2rem;
+	flex: 1 1 auto;
+}
+
+.nydla-event-speaker__name {
+	margin: 0 0 0.3rem;
+	font-family: var(--nydla-font-display);
+	font-size: 1.05rem;
+	color: var(--nydla-ink);
+}
+
+.nydla-event-speaker__role {
+	margin: 0;
+	color: var(--nydla-steel);
+	font-size: 0.88rem;
+	line-height: 1.45;
+}
+
 .nydla-event-detail__gallery {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.85rem;
-	margin: 2.25rem 0 0;
+	gap: 1.15rem;
+	margin: 1.5rem 0 0;
 }
 
 .nydla-event-detail__shot {
@@ -1673,6 +1773,7 @@ p {
 	overflow: hidden;
 	background: #e8edf2;
 	aspect-ratio: 4 / 3;
+	border: 1px solid rgba(19, 35, 58, 0.08);
 }
 
 .nydla-event-detail__shot img {
@@ -1680,10 +1781,11 @@ p {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	object-position: center;
 }
 
 .nydla-event-detail__cta {
-	max-width: 40rem;
+	max-width: 42rem;
 }
 
 .nydla-event-detail__cta h2 {
@@ -1691,9 +1793,24 @@ p {
 	max-width: 28rem;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
 	.nydla-event-detail__cards,
+	.nydla-event-detail__cards--3,
+	.nydla-event-detail__speakers,
+	.nydla-event-detail__gallery {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 640px) {
+	.nydla-event-detail__cards,
+	.nydla-event-detail__cards--3,
+	.nydla-event-detail__speakers,
 	.nydla-event-detail__gallery {
 		grid-template-columns: 1fr;
+	}
+
+	.parent-pageid-26 .nydla-band {
+		padding: 2.5rem 0;
 	}
 }
