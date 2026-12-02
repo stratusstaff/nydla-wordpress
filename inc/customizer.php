@@ -226,9 +226,9 @@ function nydla_wp_customize_register( $wp_customize ) {
 	$footer_text = array(
 		'nydla_giving_label'   => array( 'label' => __( 'Giving back label', 'nydla-wordpress' ), 'default' => 'Giving back', 'type' => 'text' ),
 		'nydla_giving_1_label' => array( 'label' => __( 'Charity 1 — label', 'nydla-wordpress' ), 'default' => 'Interfaith Food Pantry', 'type' => 'text' ),
-		'nydla_giving_1_url'   => array( 'label' => __( 'Charity 1 — URL', 'nydla-wordpress' ), 'default' => home_url( '/' ), 'type' => 'url' ),
+		'nydla_giving_1_url'   => array( 'label' => __( 'Charity 1 — URL', 'nydla-wordpress' ), 'default' => 'https://mcifp.org/', 'type' => 'url' ),
 		'nydla_giving_2_label' => array( 'label' => __( 'Charity 2 — label', 'nydla-wordpress' ), 'default' => "Alice's Kids", 'type' => 'text' ),
-		'nydla_giving_2_url'   => array( 'label' => __( 'Charity 2 — URL', 'nydla-wordpress' ), 'default' => home_url( '/' ), 'type' => 'url' ),
+		'nydla_giving_2_url'   => array( 'label' => __( 'Charity 2 — URL', 'nydla-wordpress' ), 'default' => 'https://nydla.org/alices-kids/', 'type' => 'url' ),
 		'nydla_more_label'     => array( 'label' => __( 'More label', 'nydla-wordpress' ), 'default' => 'More', 'type' => 'text' ),
 		'nydla_more_1_label'   => array( 'label' => __( 'More link 1 — label', 'nydla-wordpress' ), 'default' => 'TAC-USA', 'type' => 'text' ),
 		'nydla_more_1_url'     => array( 'label' => __( 'More link 1 — URL', 'nydla-wordpress' ), 'default' => 'https://tac-usa.com/', 'type' => 'url' ),

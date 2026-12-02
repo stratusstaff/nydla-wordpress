@@ -7,9 +7,9 @@
 
 $giving_label = (string) nydla_wp_mod( 'nydla_giving_label', __( 'Giving back', 'nydla-wordpress' ) );
 $g1_label     = (string) nydla_wp_mod( 'nydla_giving_1_label', __( 'Interfaith Food Pantry', 'nydla-wordpress' ) );
-$g1_url       = (string) nydla_wp_mod( 'nydla_giving_1_url', home_url( '/' ) );
+$g1_url       = (string) nydla_wp_mod( 'nydla_giving_1_url', 'https://mcifp.org/' );
 $g2_label     = (string) nydla_wp_mod( 'nydla_giving_2_label', __( "Alice's Kids", 'nydla-wordpress' ) );
-$g2_url       = (string) nydla_wp_mod( 'nydla_giving_2_url', home_url( '/' ) );
+$g2_url       = (string) nydla_wp_mod( 'nydla_giving_2_url', 'https://nydla.org/alices-kids/' );
 $more_label   = (string) nydla_wp_mod( 'nydla_more_label', __( 'More', 'nydla-wordpress' ) );
 $more_links   = array(
 	array(
@@ -41,11 +41,11 @@ $show_social  = (bool) nydla_wp_mod( 'nydla_show_social', true );
 				<span class="site-footer__giving-label"><?php echo esc_html( $giving_label ); ?></span>
 				<?php if ( $g1_label ) : ?>
 					<span class="site-footer__sep" aria-hidden="true">|</span>
-					<a href="<?php echo esc_url( $g1_url ); ?>"><?php echo esc_html( $g1_label ); ?></a>
+					<a href="<?php echo esc_url( $g1_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $g1_label ); ?></a>
 				<?php endif; ?>
 				<?php if ( $g2_label ) : ?>
 					<span class="site-footer__sep" aria-hidden="true">|</span>
-					<a href="<?php echo esc_url( $g2_url ); ?>"><?php echo esc_html( $g2_label ); ?></a>
+					<a href="<?php echo esc_url( $g2_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $g2_label ); ?></a>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>

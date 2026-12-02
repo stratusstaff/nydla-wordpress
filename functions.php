@@ -9,13 +9,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NYDLA_WP_VERSION', '1.4.9' );
+define( 'NYDLA_WP_VERSION', '1.4.10' );
 define( 'NYDLA_WP_DIR', get_template_directory() );
 define( 'NYDLA_WP_URI', get_template_directory_uri() );
 
 require_once NYDLA_WP_DIR . '/inc/cmsp-placeholder.php';
 require_once NYDLA_WP_DIR . '/inc/customizer-partner-carousel.php';
 require_once NYDLA_WP_DIR . '/inc/customizer.php';
+
+/**
+ * One-shot: point Giving links at live charity URLs (match nydla.org).
+ */
+function nydla_wp_sync_giving_charity_urls() {
+	if ( get_option( 'nydla_wp_giving_urls_1410' ) ) {
+		return;
+	}
+
+	set_theme_mod( 'nydla_giving_1_url', 'https://mcifp.org/' );
+	set_theme_mod( 'nydla_giving_2_url', 'https://nydla.org/alices-kids/' );
+	update_option( 'nydla_wp_giving_urls_1410', 1, false );
+}
+add_action( 'after_setup_theme', 'nydla_wp_sync_giving_charity_urls', 30 );
 
 /**
  * Ensure Home (page ID 10) is the static front page once.
