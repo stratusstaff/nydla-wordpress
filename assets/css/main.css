@@ -437,12 +437,17 @@ p {
 }
 
 .site-footer__giving,
+.site-footer__more,
 .site-footer__end {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.35rem 0.55rem;
 	font-size: 0.78rem;
+}
+
+.site-footer__more {
+	min-width: 0;
 }
 
 .site-footer__end {

@@ -10,10 +10,26 @@ $g1_label     = (string) nydla_wp_mod( 'nydla_giving_1_label', __( 'Interfaith F
 $g1_url       = (string) nydla_wp_mod( 'nydla_giving_1_url', home_url( '/' ) );
 $g2_label     = (string) nydla_wp_mod( 'nydla_giving_2_label', __( "Alice's Kids", 'nydla-wordpress' ) );
 $g2_url       = (string) nydla_wp_mod( 'nydla_giving_2_url', home_url( '/' ) );
+$more_label   = (string) nydla_wp_mod( 'nydla_more_label', __( 'More', 'nydla-wordpress' ) );
+$more_links   = array(
+	array(
+		'label' => (string) nydla_wp_mod( 'nydla_more_1_label', 'TAC-USA' ),
+		'url'   => (string) nydla_wp_mod( 'nydla_more_1_url', 'https://tac-usa.com/' ),
+	),
+	array(
+		'label' => (string) nydla_wp_mod( 'nydla_more_2_label', 'STRATUSstaff' ),
+		'url'   => (string) nydla_wp_mod( 'nydla_more_2_url', 'https://stratusstaff.com/' ),
+	),
+	array(
+		'label' => (string) nydla_wp_mod( 'nydla_more_3_label', 'NYDLA.biz' ),
+		'url'   => (string) nydla_wp_mod( 'nydla_more_3_url', 'https://nydla.biz/' ),
+	),
+);
 $social_label = (string) nydla_wp_mod( 'nydla_social_label', __( 'Connect', 'nydla-wordpress' ) );
 $social_url   = (string) nydla_wp_mod( 'nydla_social_url', 'https://link.me/thomascapone' );
 $copy_name    = (string) nydla_wp_mod( 'nydla_footer_copy', get_bloginfo( 'name', 'display' ) );
 $show_giving  = (bool) nydla_wp_mod( 'nydla_show_giving', true );
+$show_more    = (bool) nydla_wp_mod( 'nydla_show_more', true );
 $show_social  = (bool) nydla_wp_mod( 'nydla_show_social', true );
 ?>
 </main>
@@ -32,6 +48,23 @@ $show_social  = (bool) nydla_wp_mod( 'nydla_show_social', true );
 					<a href="<?php echo esc_url( $g2_url ); ?>"><?php echo esc_html( $g2_label ); ?></a>
 				<?php endif; ?>
 			</div>
+		<?php endif; ?>
+
+		<?php if ( $show_more ) : ?>
+			<nav class="site-footer__more" aria-label="<?php echo esc_attr( $more_label ? $more_label : __( 'More', 'nydla-wordpress' ) ); ?>">
+				<?php if ( $more_label ) : ?>
+					<span class="site-footer__giving-label"><?php echo esc_html( $more_label ); ?></span>
+				<?php endif; ?>
+				<?php foreach ( $more_links as $i => $item ) : ?>
+					<?php
+					if ( '' === trim( $item['label'] ) || '' === trim( $item['url'] ) ) {
+						continue;
+					}
+					?>
+					<span class="site-footer__sep" aria-hidden="true">|</span>
+					<a href="<?php echo esc_url( $item['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $item['label'] ); ?></a>
+				<?php endforeach; ?>
+			</nav>
 		<?php endif; ?>
 
 		<div class="site-footer__end">
