@@ -150,6 +150,34 @@ function nydla_wp_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'nydla_wp_enqueue_assets' );
 
 /**
+ * PayPal Subscription Buttons on the Join page (same plan as nydla.org/join/).
+ */
+function nydla_wp_enqueue_join_paypal() {
+	if ( ! is_page( 'join' ) ) {
+		return;
+	}
+
+	$client_id = 'AWvtIe8tjdrGlIXDKws3r6egOLx3d94ZKc45m6R81pf3_MrY1a2heKUAr-NL2NKfPcdcdOPCtnPLhQHR';
+	$plan_id   = 'P-5DU41069BJ2777525MUEIG5Y';
+
+	wp_enqueue_script(
+		'nydla-paypal-sdk',
+		'https://www.paypal.com/sdk/js?client-id=' . rawurlencode( $client_id ) . '&vault=true&intent=subscription',
+		array(),
+		null,
+		true
+	);
+
+	$inline = sprintf(
+		"(function(){function renderJoinPayPal(){if(!window.paypal||!document.getElementById('paypal-button-container-%1\$s')){return;}paypal.Buttons({style:{shape:'rect',color:'gold',layout:'vertical',label:'subscribe'},createSubscription:function(data,actions){return actions.subscription.create({plan_id:'%1\$s'});},onApprove:function(data,actions){alert(data.subscriptionID);}}).render('#paypal-button-container-%1\$s');}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',renderJoinPayPal);}else{renderJoinPayPal();}})();",
+		esc_js( $plan_id )
+	);
+
+	wp_add_inline_script( 'nydla-paypal-sdk', $inline );
+}
+add_action( 'wp_enqueue_scripts', 'nydla_wp_enqueue_join_paypal' );
+
+/**
  * Content width for embeds / media.
  */
 function nydla_wp_content_width() {
