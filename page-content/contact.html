@@ -1,30 +1,53 @@
 <!-- wp:html -->
-<section class="nydla-contact-split">
-  <div class="nydla-contact-split__story">
-    <p class="nydla-eyebrow" style="color:rgba(255,255,255,.55)">Get involved</p>
-    <h1>Contact / Join</h1>
-    <p>Reach NYDLA · NADLA, ask about membership or sponsorship, or join the newsletter.</p>
-    <p style="margin-top:2rem"><strong>info@NYDLA.org</strong></p>
-    <p style="margin-top:1.5rem">
-      <a class="nydla-btn nydla-btn--amber" href="https://joinnydla.org/" rel="noopener noreferrer">Join NYDLA</a>
-      <a class="nydla-btn nydla-btn--ghost" href="mailto:info@NYDLA.org" style="margin-left:.65rem">Newsletter</a>
-    </p>
-  </div>
-  <div class="nydla-contact-split__form">
-    <form action="mailto:info@NYDLA.org" method="get">
-      <div class="nydla-field"><label for="nydla-n">Name</label><input id="nydla-n" name="name" type="text"></div>
-      <div class="nydla-field"><label for="nydla-e">Email</label><input id="nydla-e" name="email" type="email"></div>
-      <div class="nydla-field"><label for="nydla-m">Message</label><textarea id="nydla-m" name="body" rows="5"></textarea></div>
-      <button class="nydla-btn nydla-btn--amber" type="submit">Send</button>
-    </form>
+<section class="nydla-page-hero">
+  <img fetchpriority="high" class="nydla-page-hero__bg" src="/wp-content/themes/nydla-wordpress/assets/images/skyline-band.svg" alt="" width="1600" height="480" decoding="async">
+  <div class="nydla-page-hero__inner">
+    <p class="nydla-eyebrow">Reach the association</p>
+    <h1>Contact Us</h1>
+    <p>Questions about membership, sponsorship, or events — we are here to help.</p>
   </div>
 </section>
 
-<section class="nydla-band nydla-band--mist">
-  <div class="nydla-band__inner">
-    <p class="nydla-eyebrow">Also available</p>
-    <h2>Membership and From the CEO</h2>
-    <p class="nydla-lead">Membership pathways and CEO writings (Welcome, Tome, Creed) live as clear destinations — linked from Get involved in the footer, not as a wall of duplicate links.</p>
+<section class="nydla-band nydla-band--white">
+  <div class="nydla-band__inner nydla-contact-layout">
+    <div class="nydla-contact-layout__info">
+      <p class="nydla-eyebrow">How to reach us</p>
+      <h2>Talk with NYDLA</h2>
+      <p class="nydla-lead">Write us, stop by when you are in the city, or send a note through the form. For membership signup, continue to Join NYDLA.</p>
+
+      <div class="nydla-contact-facts">
+        <div class="nydla-contact-fact">
+          <span class="nydla-contact-fact__label">Email</span>
+          <p class="nydla-contact-fact__value"><a href="mailto:info@NYDLA.org">info@NYDLA.org</a></p>
+        </div>
+        <div class="nydla-contact-fact">
+          <span class="nydla-contact-fact__label">Mailing / shipping address</span>
+          <p class="nydla-contact-fact__value">NYDLA.org<br>501 Main Street #695<br>Boonton, NJ 07005-0695</p>
+        </div>
+        <div class="nydla-contact-fact">
+          <span class="nydla-contact-fact__label">Meet with us</span>
+          <p class="nydla-contact-fact__value">11 Times Square — New York City</p>
+        </div>
+      </div>
+
+      <div class="nydla-contact-actions">
+        <a class="nydla-btn nydla-btn--amber" href="/join/">Join NYDLA</a>
+        <a class="nydla-btn" href="mailto:info@NYDLA.org?subject=Newsletter%20signup">Newsletter</a>
+      </div>
+    </div>
+
+    <div class="nydla-contact-layout__form">
+      <p class="nydla-eyebrow">Send a message</p>
+      <h2>Contact form</h2>
+      <p class="nydla-lead">Tell us who you are and how we can help. We route every note to the NYDLA team.</p>
+<!-- /wp:html -->
+
+<!-- wp:shortcode -->
+[highrise_lead_form profile="NYDLA" form="long" name="Contact" interest="Contact"]
+<!-- /wp:shortcode -->
+
+<!-- wp:html -->
+    </div>
   </div>
 </section>
 <!-- /wp:html -->
