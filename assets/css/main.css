@@ -2396,3 +2396,107 @@ p {
 		padding: 2.35rem 0;
 	}
 }
+
+/* Podcast episode template — copy this layout for each guest. */
+.nydla-podcast-episode__hero {
+	padding: 3.25rem 0 2.75rem;
+}
+
+.nydla-podcast-episode__hero .nydla-btn {
+	margin-top: 1.25rem;
+}
+
+.nydla-podcast-episode__banner {
+	margin: 0 0 1.75rem;
+}
+
+.nydla-podcast-episode__banner img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 744 / 318;
+	object-fit: cover;
+	background: var(--nydla-navy);
+}
+
+.nydla-podcast-episode__stage,
+.nydla-podcast-episode__body {
+	display: grid;
+	grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+	gap: 1.75rem 2rem;
+	align-items: start;
+}
+
+.nydla-podcast-episode__body {
+	grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+	margin-top: 2rem;
+}
+
+.nydla-podcast-episode__portrait,
+.nydla-podcast-episode__promo img {
+	margin: 0;
+	background: #fff;
+	border: 1px solid rgba(19, 35, 58, 0.1);
+}
+
+.nydla-podcast-episode__portrait img,
+.nydla-podcast-episode__promo img {
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+}
+
+.nydla-podcast-episode__video video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	background: var(--nydla-navy);
+	object-fit: contain;
+}
+
+.nydla-podcast-episode__bio h2,
+.nydla-podcast-episode__audio h2 {
+	margin: 0 0 0.75rem;
+	font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+}
+
+.nydla-podcast-episode__bio p {
+	margin: 0 0 1rem;
+	color: var(--nydla-steel);
+	line-height: 1.7;
+}
+
+.nydla-podcast-episode__promo {
+	padding: 1.15rem 1.15rem 1.35rem;
+	background: #fff;
+	border: 1px solid rgba(19, 35, 58, 0.1);
+	text-align: center;
+}
+
+.nydla-podcast-episode__promo p {
+	margin: 0.9rem 0 1rem;
+	color: var(--nydla-steel);
+	font-size: 0.95rem;
+}
+
+.nydla-podcast-episode__audio {
+	margin-top: 2.5rem;
+	padding-top: 1.75rem;
+	border-top: 1px solid rgba(19, 35, 58, 0.12);
+	text-align: center;
+}
+
+.nydla-podcast-episode__audio audio {
+	width: min(100%, 36rem);
+}
+
+@media (max-width: 800px) {
+	.nydla-podcast-episode__stage,
+	.nydla-podcast-episode__body {
+		grid-template-columns: 1fr;
+	}
+
+	.nydla-podcast-episode__portrait {
+		max-width: 18rem;
+	}
+}
