@@ -2445,6 +2445,18 @@ p {
 	object-fit: contain;
 }
 
+.nydla-podcast-episode__videos,
+.nydla-podcast-episode__promos {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.nydla-podcast-episode__stage--solo,
+.nydla-podcast-episode__body--solo {
+	grid-template-columns: 1fr;
+}
+
 .nydla-podcast-episode__video video {
 	display: block;
 	width: 100%;
@@ -2452,6 +2464,15 @@ p {
 	aspect-ratio: 16 / 9;
 	background: var(--nydla-navy);
 	object-fit: contain;
+}
+
+.nydla-podcast-episode__part {
+	margin: 0 0 0.4rem;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--nydla-steel);
 }
 
 .nydla-podcast-episode__bio h2,
