@@ -2529,14 +2529,22 @@ p {
 
 .nydla-sponsor-page__intro {
 	display: grid;
-	grid-template-columns: 250px minmax(0, 1fr);
-	gap: 1.75rem 2.5rem;
-	align-items: start;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem 2rem;
+	align-items: center;
+	max-width: 46rem;
+	margin-inline: auto;
+}
+
+.nydla-sponsor-page__intro:has(.nydla-sponsor-page__logo) {
+	grid-template-columns: 200px minmax(0, 1fr);
+	max-width: 52rem;
 }
 
 .nydla-sponsor-page__logo {
-	width: 250px;
-	height: 150px;
+	width: 100%;
+	max-width: 200px;
+	height: 120px;
 	margin: 0;
 	display: grid;
 	place-items: center;
@@ -2565,7 +2573,12 @@ p {
 }
 
 .nydla-sponsor-page__about {
-	max-width: 40rem;
+	max-width: none;
+	min-width: 0;
+}
+
+.nydla-sponsor-page__about > :last-child {
+	margin-bottom: 0;
 }
 
 .nydla-sponsor-page__about p,
@@ -2576,7 +2589,7 @@ p {
 
 .nydla-sponsor-page__video-wrap {
 	max-width: 40rem;
-	margin: 2.75rem auto 0;
+	margin: 2rem auto 0;
 }
 
 .nydla-sponsor-page__video {
@@ -2762,8 +2775,15 @@ p {
 	box-shadow: 0 10px 28px rgba(11, 18, 32, 0.04);
 }
 
+.nydla-band:has(.nydla-sponsor-page),
+.nydla-band:has(.nydla-sponsor-page__benefits),
+.nydla-band:has(.nydla-sponsor-page__cta),
+.nydla-band:has(.nydla-sponsor-page__form) {
+	padding: 2.25rem 0;
+}
+
 .nydla-sponsor-page__kicker {
-	margin: 1.35rem 0 0.2rem;
+	margin: 1rem 0 0.15rem;
 	font-family: var(--nydla-font-sans);
 	font-size: 0.78rem;
 	font-weight: 700;
