@@ -9,11 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NYDLA_WP_VERSION', '1.4.19' );
+define( 'NYDLA_WP_VERSION', '1.4.20' );
 define( 'NYDLA_WP_DIR', get_template_directory() );
 define( 'NYDLA_WP_URI', get_template_directory_uri() );
 
 require_once NYDLA_WP_DIR . '/inc/cmsp-placeholder.php';
+require_once NYDLA_WP_DIR . '/inc/external-links.php';
 require_once NYDLA_WP_DIR . '/inc/customizer-partner-carousel.php';
 require_once NYDLA_WP_DIR . '/inc/customizer.php';
 

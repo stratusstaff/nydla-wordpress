@@ -50,7 +50,7 @@ if ( empty( $slides ) ) {
 						<?php endif; ?>
 						<?php if ( $slide['cta_label'] && $slide['cta_url'] ) : ?>
 							<p class="nydla-carousel__cta">
-								<a class="nydla-btn nydla-btn--amber" href="<?php echo esc_url( $slide['cta_url'] ); ?>">
+								<a class="nydla-btn nydla-btn--amber" href="<?php echo esc_url( $slide['cta_url'] ); ?>"<?php echo nydla_wp_link_target_attrs( $slide['cta_url'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attrs helper. ?>>
 									<?php echo esc_html( $slide['cta_label'] ); ?>
 								</a>
 							</p>
