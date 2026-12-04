@@ -2583,10 +2583,19 @@ p {
 	text-transform: uppercase;
 }
 
+.nydla-sponsor-page__video + .nydla-sponsor-page__video,
+.nydla-sponsor-page__audio {
+	margin-top: 1rem;
+}
+
 .nydla-sponsor-page__video video {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
+}
+
+.nydla-sponsor-page__audio audio {
+	width: 100%;
 }
 
 .nydla-sponsor-page__cta {
