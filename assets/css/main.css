@@ -2521,3 +2521,126 @@ p {
 		max-width: 18rem;
 	}
 }
+
+/* Sponsor page template. Swap the marked slots per sponsor. */
+.nydla-sponsor-page__hero .nydla-btn {
+	margin-top: 1.25rem;
+}
+
+.nydla-sponsor-page__intro {
+	display: grid;
+	grid-template-columns: 250px minmax(0, 1fr);
+	gap: 1.75rem 2.5rem;
+	align-items: start;
+}
+
+.nydla-sponsor-page__logo {
+	width: 250px;
+	height: 150px;
+	margin: 0;
+	display: grid;
+	place-items: center;
+	background: #fff;
+	border: 1px solid rgba(19, 35, 58, 0.12);
+	color: var(--nydla-steel);
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.nydla-sponsor-page__logo img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.nydla-sponsor-page__about h2,
+.nydla-sponsor-page__video-wrap h2,
+.nydla-sponsor-page__benefits h2,
+.nydla-sponsor-page__form h2 {
+	margin: 0 0 0.75rem;
+	font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+}
+
+.nydla-sponsor-page__about p,
+.nydla-sponsor-page__form .nydla-lead {
+	color: var(--nydla-steel);
+}
+
+.nydla-sponsor-page__video-wrap {
+	margin-top: 2.5rem;
+}
+
+.nydla-sponsor-page__video {
+	aspect-ratio: 16 / 9;
+	display: grid;
+	place-items: center;
+	background: var(--nydla-navy);
+	color: rgba(255, 255, 255, 0.82);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.nydla-sponsor-page__video video {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.nydla-sponsor-page__cta {
+	text-align: center;
+}
+
+.nydla-sponsor-page__cta h2 {
+	margin: 0 auto 0.75rem;
+	max-width: 36rem;
+	color: #fff;
+	font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+}
+
+.nydla-sponsor-page__cta p {
+	margin: 0 auto 1.25rem;
+	max-width: 34rem;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.nydla-sponsor-page__benefits {
+	margin-top: 0;
+}
+
+.nydla-sponsor-page__cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.nydla-sponsor-page__card {
+	margin: 0;
+	padding: 1.25rem 1.3rem 1.4rem;
+	background: #fff;
+	border: 1px solid rgba(19, 35, 58, 0.1);
+}
+
+.nydla-sponsor-page__card h3 {
+	margin: 0 0 0.4rem;
+	font-size: 1.15rem;
+}
+
+.nydla-sponsor-page__card p {
+	margin: 0;
+	color: var(--nydla-steel);
+}
+
+.nydla-sponsor-page__form {
+	max-width: 40rem;
+}
+
+@media (max-width: 800px) {
+	.nydla-sponsor-page__intro,
+	.nydla-sponsor-page__cards {
+		grid-template-columns: 1fr;
+	}
+}
