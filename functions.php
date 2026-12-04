@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NYDLA_WP_VERSION', '1.4.18' );
+define( 'NYDLA_WP_VERSION', '1.4.19' );
 define( 'NYDLA_WP_DIR', get_template_directory() );
 define( 'NYDLA_WP_URI', get_template_directory_uri() );
 
@@ -198,6 +198,24 @@ function nydla_wp_content_width() {
 	$GLOBALS['content_width'] = 1120;
 }
 add_action( 'after_setup_theme', 'nydla_wp_content_width', 0 );
+
+/**
+ * Header Join utility destination (membership system of record).
+ *
+ * @return string
+ */
+function nydla_wp_join_utility_url() {
+	return apply_filters( 'nydla_wp_join_utility_url', 'https://joinnydla.org/' );
+}
+
+/**
+ * Header Join utility label.
+ *
+ * @return string
+ */
+function nydla_wp_join_utility_label() {
+	return apply_filters( 'nydla_wp_join_utility_label', 'JoinNYDLA' );
+}
 
 /**
  * Fallback primary menu when none is assigned.

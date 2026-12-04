@@ -66,6 +66,13 @@ $nydla_logo_alt = sprintf(
 				);
 				?>
 			</nav>
+
+			<a
+				class="site-header__join"
+				href="<?php echo esc_url( nydla_wp_join_utility_url() ); ?>"
+				target="_blank"
+				rel="noopener noreferrer"
+			><?php echo esc_html( nydla_wp_join_utility_label() ); ?></a>
 		</div>
 	</div>
 </header>
