@@ -3076,6 +3076,12 @@ html.nydla-lightbox-open {
 	margin-top: 2rem;
 }
 
+.nydla-podcast-episode__portraits {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
 .nydla-podcast-episode__portrait,
 .nydla-podcast-episode__promo img {
 	margin: 0;
@@ -3088,6 +3094,19 @@ html.nydla-lightbox-open {
 	width: 100%;
 	height: auto;
 	object-fit: contain;
+}
+
+.nydla-podcast-episode__video {
+	min-width: 0;
+}
+
+.nydla-podcast-episode__video img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	background: var(--nydla-navy);
 }
 
 .nydla-podcast-episode__videos,
