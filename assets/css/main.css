@@ -920,6 +920,49 @@ p {
 	background: var(--nydla-mist, #eef1f6);
 }
 
+.nydla-video {
+	margin: 1.25rem auto 0;
+	max-width: min(56rem, 100%);
+	border-radius: 0.65rem;
+	overflow: hidden;
+	background: #0c1626;
+	aspect-ratio: 16 / 9;
+}
+
+.nydla-video video,
+.nydla-band__inner .nydla-video video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	aspect-ratio: auto;
+	object-fit: contain;
+	background: #0c1626;
+	border-radius: 0;
+}
+
+.nydla-band__inner video:not(.nydla-video video) {
+	display: block;
+	width: 100%;
+	max-width: min(56rem, 100%);
+	margin: 1.25rem auto 0;
+	aspect-ratio: 16 / 9;
+	object-fit: contain;
+	background: #0c1626;
+	border-radius: 0.65rem;
+}
+
+.nydla-audio {
+	margin: 1rem auto 0;
+	max-width: min(40rem, 100%);
+}
+
+.nydla-audio audio,
+.nydla-band__inner .nydla-audio audio {
+	display: block;
+	width: 100%;
+}
+
 .nydla-lightbox-trigger,
 .nydla-media-card img.nydla-lightbox-trigger,
 .nydla-event-detail__shot img.nydla-lightbox-trigger {
