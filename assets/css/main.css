@@ -692,9 +692,10 @@ p {
 	inset: 0;
 	z-index: 0;
 	pointer-events: none;
+	/* Even vignette — composition is centered, not left-rail */
 	background:
-		linear-gradient(115deg, rgba(11, 18, 32, 0.78) 0%, rgba(11, 18, 32, 0.42) 46%, rgba(11, 18, 32, 0.12) 74%, rgba(11, 18, 32, 0.38) 100%),
-		linear-gradient(180deg, rgba(11, 18, 32, 0.12) 0%, rgba(11, 18, 32, 0.68) 100%);
+		radial-gradient(ellipse 85% 70% at 50% 55%, rgba(11, 18, 32, 0.28) 0%, rgba(11, 18, 32, 0.55) 55%, rgba(11, 18, 32, 0.72) 100%),
+		linear-gradient(180deg, rgba(11, 18, 32, 0.22) 0%, rgba(11, 18, 32, 0.62) 100%);
 }
 
 .nydla-page-hero__inner {
@@ -707,10 +708,9 @@ p {
 }
 
 .nydla-page-hero--photo .nydla-page-hero__inner {
-	text-align: left;
-	max-width: min(40rem, var(--nydla-wide));
-	margin-inline: 0 0;
-	margin-left: max(1.5rem, calc((100% - var(--nydla-wide)) / 2));
+	text-align: center;
+	max-width: min(46rem, var(--nydla-wide));
+	margin-inline: auto;
 	padding-inline: 1.5rem;
 }
 
@@ -722,7 +722,7 @@ p {
 }
 
 .nydla-page-hero--photo h1 {
-	margin-inline: 0;
+	margin-inline: auto;
 	font-size: clamp(2.9rem, 6.5vw, 4.6rem);
 	line-height: 1.02;
 	letter-spacing: -0.03em;
@@ -751,7 +751,7 @@ p {
 }
 
 .nydla-page-hero--photo p {
-	margin-inline: 0;
+	margin-inline: auto;
 }
 
 .nydla-page-hero .nydla-eyebrow {
@@ -761,6 +761,15 @@ p {
 .nydla-page-hero--photo .nydla-eyebrow {
 	color: rgba(255, 255, 255, 0.78);
 	margin-bottom: 0.85rem;
+}
+
+.nydla-page-hero--photo .nydla-ceo-hero__actions,
+.nydla-page-hero--photo .nydla-page-hero__inner > p[style*="margin-top"] {
+	justify-content: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-inline: auto;
 }
 
 .nydla-page-hero .nydla-btn {
@@ -829,31 +838,36 @@ p {
 	max-width: var(--nydla-wide);
 	margin-inline: auto;
 	padding-inline: 1.5rem;
-	text-align: left;
+	text-align: center;
 }
 
 .nydla-band__inner > h2 {
 	max-width: min(48rem, 100%);
-	margin-inline: 0;
+	margin-inline: auto;
 }
 
 .nydla-band__inner > .nydla-lead,
 .nydla-band__inner > p:not(.nydla-eyebrow) {
 	max-width: min(42rem, 100%);
-	margin-inline: 0;
+	margin-inline: auto;
 }
 
 .nydla-band__inner > ul {
-	margin: 1.5rem 0 0;
+	margin: 1.5rem auto 0;
 	padding-left: 1.25rem;
 	max-width: min(42rem, 100%);
+	text-align: left;
 }
 
 .nydla-band__inner > p[style*="margin-top"] {
-	margin-inline: 0;
+	margin-inline: auto;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
 }
 
-/* Intentional centered hubs (journey, proof, short CTAs) */
+/* Intentional centered hubs (alias — default is already centered) */
 .nydla-band--center .nydla-band__inner {
 	text-align: center;
 }
@@ -865,14 +879,25 @@ p {
 	margin-inline: auto;
 }
 
-/* Long letter / article pages: tighter reading rhythm */
+/* Rare long-letter reading: centered column, readable left text inside — never viewport-left */
+.nydla-band--left .nydla-band__inner,
 .nydla-band__inner:has(> p:nth-of-type(4)) {
 	max-width: min(46rem, var(--nydla-wide));
+	text-align: left;
+	margin-inline: auto;
+}
+
+.nydla-band--left .nydla-band__inner > h2,
+.nydla-band--left .nydla-band__inner > .nydla-lead,
+.nydla-band--left .nydla-band__inner > p:not(.nydla-eyebrow),
+.nydla-band__inner:has(> p:nth-of-type(4)) > h2,
+.nydla-band__inner:has(> p:nth-of-type(4)) > p {
+	margin-inline: 0;
+	max-width: none;
+	line-height: 1.7;
 }
 
 .nydla-band__inner:has(> p:nth-of-type(4)) > p {
-	max-width: none;
-	line-height: 1.7;
 	font-size: 1.05rem;
 }
 
@@ -2081,11 +2106,11 @@ p {
 	max-width: var(--nydla-wide);
 	margin-inline: auto;
 	padding: var(--nydla-space-xxl) var(--nydla-space-md) var(--nydla-space-xl);
-	text-align: left;
+	text-align: center;
 }
 
 .nydla-carousel__main {
-	margin: 0 0 1.15rem;
+	margin: 0 auto 1.15rem;
 	max-width: min(28rem, 100%);
 }
 
@@ -2100,7 +2125,8 @@ p {
 }
 
 .nydla-carousel__copy {
-	max-width: 28rem;
+	max-width: 36rem;
+	margin-inline: auto;
 }
 
 .nydla-carousel__brand {
@@ -3166,12 +3192,14 @@ p {
 	font-size: clamp(1.05rem, 2vw, 1.25rem);
 	line-height: 1.55;
 	max-width: 34rem;
+	margin-inline: auto;
 	color: rgba(255, 255, 255, 0.9);
 }
 
 .nydla-ceo-hero__actions {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: center;
 	gap: 0.75rem;
 	margin-top: 1.75rem;
 }
@@ -3251,17 +3279,19 @@ p {
 }
 
 .nydla-ceo-writings {
-	text-align: left;
+	text-align: center;
 }
 
 .nydla-ceo-writings__head {
 	max-width: 40rem;
+	margin-inline: auto;
 	margin-bottom: 2.5rem;
+	text-align: center;
 }
 
 .nydla-ceo-writings__head .nydla-lead,
 .nydla-ceo-writings__head h2 {
-	margin-inline: 0;
+	margin-inline: auto;
 	max-width: none;
 }
 
@@ -3393,20 +3423,20 @@ p {
 
 .nydla-ceo-creed__inner {
 	max-width: min(44rem, 100%);
-	text-align: left;
-	margin-inline: 0;
-	margin-left: max(1.5rem, calc((100% - var(--nydla-wide)) / 2));
+	text-align: center;
+	margin-inline: auto;
 }
 
 .nydla-ceo-creed__inner > h2,
 .nydla-ceo-creed__inner > .nydla-lead {
-	margin-inline: 0;
+	margin-inline: auto;
 	max-width: 36rem;
 }
 
 .nydla-ceo-creed__actions {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: center;
 	gap: 0.75rem;
 	margin-top: 1.75rem;
 }
@@ -3416,7 +3446,7 @@ p {
 	grid-template-columns: 1.2fr 0.8fr;
 	gap: 2rem;
 	align-items: end;
-	text-align: left;
+	text-align: center;
 }
 
 .nydla-ceo-close__grid > * {
@@ -3428,7 +3458,7 @@ p {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.75rem;
-	justify-content: flex-end;
+	justify-content: center;
 }
 
 @media (prefers-reduced-motion: no-preference) {
