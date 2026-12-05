@@ -3203,9 +3203,15 @@ p {
 }
 
 .hlb-name-row {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	gap: 0.75rem;
+	width: 100%;
+}
+
+.hlb-name-row .hlb-field--half {
+	width: 100%;
+	min-width: 0;
 }
 
 .hlb-field--half {
