@@ -9,11 +9,11 @@
 	--nydla-steel: #3a4f6a;
 	--nydla-mist: #e8eef5;
 	--nydla-paper: #f7f9fc;
-	--nydla-amber: #c9852a;
+	--nydla-amber: #e0912a;
 	--nydla-sky: #6b8cae;
 	--nydla-white: #ffffff;
-	--nydla-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-	--nydla-font-sans: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+	--nydla-font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+	--nydla-font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
 	--nydla-space-xs: 0.5rem;
 	--nydla-space-sm: 1rem;
 	--nydla-space-md: 1.5rem;
@@ -21,7 +21,7 @@
 	--nydla-space-xl: 4rem;
 	--nydla-space-xxl: 6rem;
 	--nydla-content: 42rem;
-	--nydla-wide: 70rem;
+	--nydla-wide: 72rem;
 	--nydla-header-h: auto;
 	--nydla-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	--nydla-green: #7ac143;
@@ -161,14 +161,14 @@ p {
 }
 
 .nydla-btn--amber {
-	background: var(--nydla-amber);
-	color: var(--nydla-ink);
+	background: var(--nydla-brand-orange);
+	color: #fff;
 }
 
 .nydla-btn--amber:hover,
 .nydla-btn--amber:focus-visible {
-	background: #b37522;
-	color: var(--nydla-ink);
+	background: #d67f00;
+	color: #fff;
 }
 
 /* Layout */
@@ -287,26 +287,28 @@ p {
 	justify-self: end;
 	display: inline-flex;
 	align-items: center;
-	font-size: 0.72rem;
+	font-size: 0.78rem;
 	font-weight: 700;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	text-decoration: none;
-	color: var(--nydla-ink);
-	background: var(--nydla-amber);
-	padding: 0.45rem 0.85rem;
+	color: #fff;
+	background: var(--nydla-brand-orange);
+	padding: 0.55rem 1rem;
 	border-radius: 2px;
 	border: 1px solid transparent;
 	white-space: nowrap;
-	transition: background 0.2s var(--nydla-ease), color 0.2s var(--nydla-ease), transform 0.2s var(--nydla-ease);
+	box-shadow: 0 8px 20px rgba(243, 146, 0, 0.28);
+	transition: background 0.2s var(--nydla-ease), color 0.2s var(--nydla-ease), transform 0.2s var(--nydla-ease), box-shadow 0.2s var(--nydla-ease);
 }
 
 .site-header__join:hover,
 .site-header__join:focus-visible {
-	background: #b37522;
-	color: var(--nydla-ink);
+	background: #d67f00;
+	color: #fff;
 	text-decoration: none;
 	transform: translateY(-1px);
+	box-shadow: 0 12px 28px rgba(243, 146, 0, 0.35);
 }
 
 .site-header__toggle-bar {
@@ -449,48 +451,102 @@ p {
 	}
 }
 
-/* ——— Footer (curated) ——— */
+/* ——— Footer (curated association close) ——— */
 .site-footer {
 	flex-shrink: 0;
 	margin-top: 0;
-	background: var(--nydla-footer-bg, #0a1422);
+	background:
+		radial-gradient(80% 120% at 10% -20%, rgba(243, 146, 0, 0.14), transparent 55%),
+		var(--nydla-footer-bg, #0a1422);
 	color: rgba(255, 255, 255, 0.72);
 	border-top: 2px solid var(--nydla-footer-accent, var(--nydla-amber));
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .site-footer a {
-	color: rgba(255, 255, 255, 0.82);
+	color: rgba(255, 255, 255, 0.86);
 	text-decoration: none;
 }
 
 .site-footer a:hover,
 .site-footer a:focus-visible {
-	color: var(--nydla-amber);
+	color: var(--nydla-brand-orange);
 }
 
-.site-footer__inner {
+.site-footer__grid {
 	max-width: var(--nydla-wide);
 	margin-inline: auto;
-	padding: 0.7rem 1.25rem;
+	padding: 3.25rem 1.5rem 2.25rem;
+	display: grid;
+	grid-template-columns: 1.4fr 0.8fr 0.9fr;
+	gap: 2.5rem 2rem;
+}
+
+.site-footer__mark {
+	font-family: var(--nydla-font-display);
+	font-size: clamp(1.8rem, 3vw, 2.35rem);
+	color: #fff;
+	margin: 0 0 0.65rem;
+	letter-spacing: -0.02em;
+}
+
+.site-footer__tagline {
+	max-width: 28rem;
+	margin: 0 0 1rem;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.68);
+}
+
+.site-footer__email {
+	margin: 0 0 1.35rem;
+	font-weight: 600;
+}
+
+.site-footer__cta-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+	margin: 0;
+}
+
+.site-footer__heading {
+	margin: 0 0 0.85rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.45);
+}
+
+.site-footer__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.55rem;
+}
+
+.site-footer__list a {
+	font-weight: 500;
+}
+
+.site-footer__base {
+	max-width: var(--nydla-wide);
+	margin-inline: auto;
+	padding: 1rem 1.5rem 1.35rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.45rem 1rem;
+	gap: 0.65rem 1.25rem;
+	font-size: 0.82rem;
 }
 
 .site-footer__giving,
-.site-footer__more,
 .site-footer__end {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.35rem 0.55rem;
-	font-size: 0.78rem;
-}
-
-.site-footer__more {
-	min-width: 0;
 }
 
 .site-footer__end {
@@ -519,9 +575,11 @@ p {
 	color: rgba(255, 255, 255, 0.45);
 }
 
-@media (max-width: 800px) {
-	.site-footer__inner {
-		padding: 0.65rem 1rem 0.8rem;
+@media (max-width: 860px) {
+	.site-footer__grid {
+		grid-template-columns: 1fr;
+		padding: 2.5rem 1.25rem 1.75rem;
+		gap: 2rem;
 	}
 
 	.site-footer__end {
@@ -608,10 +666,10 @@ p {
 }
 
 .nydla-page-hero--photo {
-	min-height: min(72vh, 34rem);
+	min-height: min(78vh, 38rem);
 	display: flex;
 	align-items: flex-end;
-	padding: 6.5rem 0 4.25rem;
+	padding: 7rem 0 4.75rem;
 }
 
 .nydla-page-hero__bg {
@@ -635,8 +693,8 @@ p {
 	z-index: 0;
 	pointer-events: none;
 	background:
-		linear-gradient(105deg, rgba(11, 18, 32, 0.88) 0%, rgba(11, 18, 32, 0.55) 48%, rgba(11, 18, 32, 0.28) 100%),
-		linear-gradient(180deg, rgba(11, 18, 32, 0.25) 0%, rgba(11, 18, 32, 0.72) 100%);
+		linear-gradient(115deg, rgba(11, 18, 32, 0.92) 0%, rgba(11, 18, 32, 0.62) 42%, rgba(11, 18, 32, 0.22) 72%, rgba(11, 18, 32, 0.45) 100%),
+		linear-gradient(180deg, rgba(11, 18, 32, 0.2) 0%, rgba(11, 18, 32, 0.78) 100%);
 }
 
 .nydla-page-hero__inner {
@@ -665,9 +723,25 @@ p {
 
 .nydla-page-hero--photo h1 {
 	margin-inline: 0;
-	font-size: clamp(2.75rem, 6vw, 4.25rem);
-	line-height: 1.05;
-	letter-spacing: -0.02em;
+	font-size: clamp(2.9rem, 6.5vw, 4.6rem);
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+	text-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.nydla-page-hero--photo .nydla-eyebrow,
+.nydla-page-hero--photo p {
+	text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.entry-content--articled {
+	max-width: min(48rem, calc(100% - 2rem));
+	margin: 0 auto;
+	padding: 2.5rem 1.25rem 4rem;
+}
+
+.entry-content--articled > *:first-child {
+	margin-top: 0;
 }
 
 .nydla-page-hero p {
@@ -3373,6 +3447,122 @@ p {
 	}
 }
 
+.nydla-ceo-quote {
+	position: relative;
+	overflow: hidden;
+}
+
+.nydla-ceo-quote::before {
+	content: "“";
+	position: absolute;
+	left: max(0.5rem, calc((100% - var(--nydla-wide)) / 2 - 0.5rem));
+	top: 1.25rem;
+	font-family: var(--nydla-font-display);
+	font-size: clamp(8rem, 18vw, 14rem);
+	line-height: 0.8;
+	color: rgba(243, 146, 0, 0.18);
+	pointer-events: none;
+}
+
+.nydla-ceo-quote__inner {
+	max-width: min(48rem, 100%);
+	text-align: center;
+	margin-inline: auto;
+	position: relative;
+	z-index: 1;
+}
+
+.nydla-ceo-quote__text {
+	margin: 0.85rem auto 1rem;
+	padding: 0;
+	border: 0;
+}
+
+.nydla-ceo-quote__text p {
+	font-family: var(--nydla-font-display);
+	font-size: clamp(1.7rem, 3.6vw, 2.75rem);
+	line-height: 1.22;
+	color: #fff;
+	margin: 0 auto;
+	max-width: 42rem;
+}
+
+.nydla-ceo-quote__attr {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.62);
+}
+
+.nydla-ceo-stack {
+	display: grid;
+	gap: 1rem;
+}
+
+.nydla-ceo-feature {
+	display: grid;
+	grid-template-columns: minmax(12rem, 34%) 1fr;
+	min-height: 12.5rem;
+	overflow: hidden;
+	text-decoration: none;
+	color: inherit;
+	background: #fff;
+	border: 1px solid rgba(58, 79, 106, 0.14);
+	border-left: 4px solid var(--nydla-brand-orange);
+	transition: transform 0.25s var(--nydla-ease), box-shadow 0.25s var(--nydla-ease), border-color 0.25s var(--nydla-ease);
+}
+
+.nydla-ceo-feature:hover,
+.nydla-ceo-feature:focus-visible {
+	transform: translateY(-3px);
+	box-shadow: 0 18px 40px rgba(11, 18, 32, 0.12);
+	border-color: rgba(243, 146, 0, 0.45);
+	outline: none;
+}
+
+.nydla-ceo-feature__media {
+	display: block;
+	min-height: 100%;
+	background: center / cover no-repeat;
+}
+
+.nydla-ceo-feature__media--welcome {
+	background-image: linear-gradient(180deg, rgba(11, 18, 32, 0.08), rgba(11, 18, 32, 0.35)), url("/wp-content/themes/nydla-wordpress/assets/images/photos/nyc-executive-boardroom.jpg");
+}
+
+.nydla-ceo-feature__media--voice {
+	background-image: linear-gradient(180deg, rgba(11, 18, 32, 0.08), rgba(11, 18, 32, 0.35)), url("/wp-content/themes/nydla-wordpress/assets/images/photos/golden-hour-skyline.jpg");
+}
+
+.nydla-ceo-feature__media--creed {
+	background-image: linear-gradient(180deg, rgba(11, 18, 32, 0.08), rgba(11, 18, 32, 0.35)), url("/wp-content/themes/nydla-wordpress/assets/images/photos/telecom-cloud-ai-workspace.jpg");
+}
+
+.nydla-ceo-feature__media--media {
+	background-image: linear-gradient(180deg, rgba(11, 18, 32, 0.08), rgba(11, 18, 32, 0.35)), url("/wp-content/themes/nydla-wordpress/assets/images/photos/remote-distance-learning.jpg");
+}
+
+.nydla-ceo-feature__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 0.45rem;
+	padding: 1.5rem 1.6rem;
+}
+
+.nydla-ceo-feature__title {
+	font-family: var(--nydla-font-display);
+	font-size: clamp(1.55rem, 2.6vw, 2rem);
+	line-height: 1.15;
+	color: var(--nydla-ink);
+}
+
+.nydla-ceo-feature__blurb {
+	color: var(--nydla-steel);
+	font-size: 1.02rem;
+	line-height: 1.5;
+	max-width: 36rem;
+}
+
 @media (max-width: 900px) {
 	.nydla-page-hero--photo {
 		min-height: min(68vh, 30rem);
@@ -3395,12 +3585,21 @@ p {
 		min-height: 16rem;
 	}
 
-	.nydla-ceo-creed__inner {
+	.nydla-ceo-creed__inner,
+	.nydla-ceo-quote__inner {
 		margin-left: 0;
 		padding-inline: 1.5rem;
 	}
 
 	.nydla-ceo-close__actions {
 		justify-content: flex-start;
+	}
+
+	.nydla-ceo-feature {
+		grid-template-columns: 1fr;
+	}
+
+	.nydla-ceo-feature__media {
+		min-height: 10rem;
 	}
 }

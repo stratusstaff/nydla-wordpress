@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NYDLA_WP_VERSION', '1.4.20' );
+define( 'NYDLA_WP_VERSION', '1.4.23' );
 define( 'NYDLA_WP_DIR', get_template_directory() );
 define( 'NYDLA_WP_URI', get_template_directory_uri() );
 
@@ -143,9 +143,16 @@ function nydla_wp_enqueue_assets() {
 	$js_path  = NYDLA_WP_DIR . '/assets/js/main.js';
 
 	wp_enqueue_style(
+		'nydla-wp-fonts',
+		'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Outfit:wght@400;500;600;700&display=swap',
+		array(),
+		null
+	);
+
+	wp_enqueue_style(
 		'nydla-wp-main',
 		NYDLA_WP_URI . '/assets/css/main.css',
-		array(),
+		array( 'nydla-wp-fonts' ),
 		file_exists( $css_path ) ? (string) filemtime( $css_path ) : NYDLA_WP_VERSION
 	);
 
