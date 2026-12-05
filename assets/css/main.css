@@ -607,6 +607,13 @@ p {
 	padding: 4.5rem 0 3.5rem;
 }
 
+.nydla-page-hero--photo {
+	min-height: min(72vh, 34rem);
+	display: flex;
+	align-items: flex-end;
+	padding: 6.5rem 0 4.25rem;
+}
+
 .nydla-page-hero__bg {
 	position: absolute;
 	inset: 0;
@@ -614,6 +621,22 @@ p {
 	height: 100%;
 	object-fit: cover;
 	opacity: 0.35;
+}
+
+.nydla-page-hero--photo .nydla-page-hero__bg {
+	opacity: 1;
+	object-position: center 35%;
+	transform: scale(1.02);
+}
+
+.nydla-page-hero__shade {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(105deg, rgba(11, 18, 32, 0.88) 0%, rgba(11, 18, 32, 0.55) 48%, rgba(11, 18, 32, 0.28) 100%),
+		linear-gradient(180deg, rgba(11, 18, 32, 0.25) 0%, rgba(11, 18, 32, 0.72) 100%);
 }
 
 .nydla-page-hero__inner {
@@ -625,11 +648,26 @@ p {
 	text-align: center;
 }
 
+.nydla-page-hero--photo .nydla-page-hero__inner {
+	text-align: left;
+	max-width: min(40rem, var(--nydla-wide));
+	margin-inline: 0 0;
+	margin-left: max(1.5rem, calc((100% - var(--nydla-wide)) / 2));
+	padding-inline: 1.5rem;
+}
+
 .nydla-page-hero h1 {
 	color: #fff;
 	font-size: clamp(2.4rem, 5vw, 3.75rem);
 	margin: 0 auto 0.35em;
 	max-width: min(48rem, 100%);
+}
+
+.nydla-page-hero--photo h1 {
+	margin-inline: 0;
+	font-size: clamp(2.75rem, 6vw, 4.25rem);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
 }
 
 .nydla-page-hero p {
@@ -638,8 +676,17 @@ p {
 	color: rgba(255, 255, 255, 0.9);
 }
 
+.nydla-page-hero--photo p {
+	margin-inline: 0;
+}
+
 .nydla-page-hero .nydla-eyebrow {
 	color: rgba(255, 255, 255, 0.65);
+}
+
+.nydla-page-hero--photo .nydla-eyebrow {
+	color: rgba(255, 255, 255, 0.78);
+	margin-bottom: 0.85rem;
 }
 
 .nydla-page-hero .nydla-btn {
@@ -648,6 +695,10 @@ p {
 
 .nydla-page-hero .nydla-btn + .nydla-btn {
 	margin-left: 0.65rem;
+}
+
+.nydla-page-hero--photo .nydla-btn {
+	margin-top: 0;
 }
 
 .page .entry-header,
@@ -3009,5 +3060,347 @@ p {
 
 	.nydla-sponsor-page__logo {
 		width: min(250px, 100%);
+	}
+}
+
+/* ——— From the CEO / hub tiles (editorial association voice) ——— */
+.nydla-ceo-hero__lede {
+	font-size: clamp(1.05rem, 2vw, 1.25rem);
+	line-height: 1.55;
+	max-width: 34rem;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.nydla-ceo-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+
+.nydla-ceo-letter__grid {
+	display: grid;
+	grid-template-columns: 1.05fr 0.95fr;
+	gap: clamp(2rem, 5vw, 3.5rem);
+	align-items: center;
+	text-align: left;
+}
+
+.nydla-ceo-letter__grid > * {
+	max-width: none;
+	margin-inline: 0;
+}
+
+.nydla-ceo-letter__quote {
+	margin: 1.25rem 0 0.75rem;
+	padding: 0 0 0 1.15rem;
+	border-left: 3px solid var(--nydla-amber);
+}
+
+.nydla-ceo-letter__quote p {
+	font-family: var(--nydla-font-display);
+	font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+	line-height: 1.35;
+	color: var(--nydla-ink);
+	margin: 0;
+	max-width: 34rem;
+}
+
+.nydla-ceo-letter__attr {
+	margin: 0 0 1.35rem;
+	color: var(--nydla-steel);
+	font-size: 0.95rem;
+}
+
+.nydla-ceo-letter__cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 1.35rem;
+	margin-top: 1.75rem;
+}
+
+.nydla-text-link {
+	color: var(--nydla-navy);
+	font-weight: 600;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(201, 133, 42, 0.55);
+	padding-bottom: 0.1rem;
+	transition: color 0.2s var(--nydla-ease), border-color 0.2s var(--nydla-ease);
+}
+
+.nydla-text-link:hover,
+.nydla-text-link:focus-visible {
+	color: var(--nydla-amber);
+	border-color: var(--nydla-amber);
+}
+
+.nydla-ceo-letter__visual {
+	margin: 0;
+	overflow: hidden;
+	min-height: 22rem;
+	box-shadow: 0 22px 48px rgba(11, 18, 32, 0.14);
+}
+
+.nydla-ceo-letter__visual img {
+	width: 100%;
+	height: 100%;
+	min-height: 22rem;
+	aspect-ratio: 5 / 4;
+	object-fit: cover;
+	object-position: center 40%;
+	display: block;
+}
+
+.nydla-ceo-writings {
+	text-align: left;
+}
+
+.nydla-ceo-writings__head {
+	max-width: 40rem;
+	margin-bottom: 2.5rem;
+}
+
+.nydla-ceo-writings__head .nydla-lead,
+.nydla-ceo-writings__head h2 {
+	margin-inline: 0;
+	max-width: none;
+}
+
+.nydla-ceo-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.15rem;
+}
+
+.nydla-ceo-tile {
+	display: grid;
+	grid-template-columns: 7.5rem 1fr;
+	gap: 0;
+	padding: 0;
+	overflow: hidden;
+	background: var(--nydla-paper);
+	border: 1px solid rgba(58, 79, 106, 0.14);
+	border-top: 3px solid var(--nydla-amber);
+	text-decoration: none;
+	color: inherit;
+	min-height: 11.5rem;
+	transition:
+		transform 0.25s var(--nydla-ease),
+		border-color 0.25s var(--nydla-ease),
+		box-shadow 0.25s var(--nydla-ease),
+		background 0.25s var(--nydla-ease);
+}
+
+.nydla-band--white .nydla-ceo-tile {
+	background: #fff;
+	box-shadow: 0 1px 0 rgba(11, 18, 32, 0.04);
+}
+
+.nydla-ceo-tile:hover,
+.nydla-ceo-tile:focus-visible {
+	transform: translateY(-3px);
+	border-color: rgba(201, 133, 42, 0.55);
+	box-shadow: 0 16px 36px rgba(11, 18, 32, 0.1);
+	outline: none;
+}
+
+.nydla-ceo-tile__media {
+	display: block;
+	min-height: 100%;
+	background:
+		linear-gradient(180deg, rgba(11, 18, 32, 0.15), rgba(11, 18, 32, 0.45)),
+		center / cover no-repeat
+		url("/wp-content/themes/nydla-wordpress/assets/images/photos/nyc-innovation-hub.jpg");
+}
+
+.nydla-ceo-tile--welcome .nydla-ceo-tile__media {
+	background-image:
+		linear-gradient(180deg, rgba(11, 18, 32, 0.12), rgba(11, 18, 32, 0.42)),
+		url("/wp-content/themes/nydla-wordpress/assets/images/photos/nyc-executive-boardroom.jpg");
+	background-size: cover;
+	background-position: center 30%;
+}
+
+.nydla-ceo-tile--voice .nydla-ceo-tile__media {
+	background-image:
+		linear-gradient(180deg, rgba(11, 18, 32, 0.12), rgba(11, 18, 32, 0.42)),
+		url("/wp-content/themes/nydla-wordpress/assets/images/photos/golden-hour-skyline.jpg");
+	background-size: cover;
+	background-position: center;
+}
+
+.nydla-ceo-tile--creed .nydla-ceo-tile__media {
+	background-image:
+		linear-gradient(180deg, rgba(11, 18, 32, 0.12), rgba(11, 18, 32, 0.42)),
+		url("/wp-content/themes/nydla-wordpress/assets/images/photos/telecom-cloud-ai-workspace.jpg");
+	background-size: cover;
+	background-position: center;
+}
+
+.nydla-ceo-tile--media .nydla-ceo-tile__media {
+	background-image:
+		linear-gradient(180deg, rgba(11, 18, 32, 0.12), rgba(11, 18, 32, 0.42)),
+		url("/wp-content/themes/nydla-wordpress/assets/images/photos/remote-distance-learning.jpg");
+	background-size: cover;
+	background-position: center;
+}
+
+.nydla-ceo-tile__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.45rem;
+	padding: 1.25rem 1.25rem 1.15rem;
+}
+
+.nydla-ceo-tile__kicker {
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--nydla-amber);
+}
+
+.nydla-ceo-tile__title {
+	font-family: var(--nydla-font-display);
+	font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+	line-height: 1.2;
+	color: var(--nydla-ink);
+}
+
+.nydla-ceo-tile__blurb {
+	color: var(--nydla-steel);
+	font-size: 0.98rem;
+	line-height: 1.5;
+	flex: 1;
+}
+
+.nydla-ceo-tile__go {
+	margin-top: 0.35rem;
+	font-weight: 700;
+	color: var(--nydla-navy);
+	font-size: 0.92rem;
+}
+
+@media (max-width: 600px) {
+	.nydla-ceo-tile {
+		grid-template-columns: 1fr;
+	}
+
+	.nydla-ceo-tile__media {
+		min-height: 7.5rem;
+	}
+}
+
+.nydla-ceo-creed__inner {
+	max-width: min(44rem, 100%);
+	text-align: left;
+	margin-inline: 0;
+	margin-left: max(1.5rem, calc((100% - var(--nydla-wide)) / 2));
+}
+
+.nydla-ceo-creed__inner > h2,
+.nydla-ceo-creed__inner > .nydla-lead {
+	margin-inline: 0;
+	max-width: 36rem;
+}
+
+.nydla-ceo-creed__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+
+.nydla-ceo-close__grid {
+	display: grid;
+	grid-template-columns: 1.2fr 0.8fr;
+	gap: 2rem;
+	align-items: end;
+	text-align: left;
+}
+
+.nydla-ceo-close__grid > * {
+	max-width: none;
+	margin-inline: 0;
+}
+
+.nydla-ceo-close__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	justify-content: flex-end;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.nydla-page-hero--photo .nydla-eyebrow,
+	.nydla-page-hero--photo h1,
+	.nydla-page-hero--photo .nydla-ceo-hero__lede,
+	.nydla-page-hero--photo .nydla-ceo-hero__actions,
+	.nydla-page-hero--photo .nydla-page-hero__inner > p:last-of-type {
+		animation: nydla-rise 0.75s var(--nydla-ease) both;
+	}
+
+	.nydla-page-hero--photo h1 {
+		animation-delay: 0.06s;
+	}
+
+	.nydla-page-hero--photo .nydla-ceo-hero__lede,
+	.nydla-page-hero--photo .nydla-page-hero__inner > p:not(.nydla-eyebrow):first-of-type {
+		animation-delay: 0.12s;
+	}
+
+	.nydla-page-hero--photo .nydla-ceo-hero__actions,
+	.nydla-page-hero--photo .nydla-page-hero__inner > p:last-of-type {
+		animation-delay: 0.2s;
+	}
+
+	.nydla-ceo-tile {
+		animation: nydla-fade 0.6s var(--nydla-ease) both;
+	}
+
+	.nydla-ceo-tile:nth-child(2) {
+		animation-delay: 0.06s;
+	}
+
+	.nydla-ceo-tile:nth-child(3) {
+		animation-delay: 0.12s;
+	}
+
+	.nydla-ceo-tile:nth-child(4) {
+		animation-delay: 0.18s;
+	}
+}
+
+@media (max-width: 900px) {
+	.nydla-page-hero--photo {
+		min-height: min(68vh, 30rem);
+		align-items: flex-end;
+	}
+
+	.nydla-page-hero--photo .nydla-page-hero__inner {
+		margin-left: 0;
+		max-width: var(--nydla-wide);
+	}
+
+	.nydla-ceo-letter__grid,
+	.nydla-ceo-close__grid,
+	.nydla-ceo-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.nydla-ceo-letter__visual,
+	.nydla-ceo-letter__visual img {
+		min-height: 16rem;
+	}
+
+	.nydla-ceo-creed__inner {
+		margin-left: 0;
+		padding-inline: 1.5rem;
+	}
+
+	.nydla-ceo-close__actions {
+		justify-content: flex-start;
 	}
 }
