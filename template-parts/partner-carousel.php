@@ -44,9 +44,9 @@ if ( empty( $slides ) ) {
 						</div>
 					<?php endif; ?>
 					<div class="nydla-carousel__copy">
-						<h2 class="nydla-carousel__brand"><?php echo esc_html( $slide['title'] ); ?></h2>
+						<h2 class="nydla-carousel__brand"><?php echo esc_html( str_replace( '—', ' - ', (string) $slide['title'] ) ); ?></h2>
 						<?php if ( $slide['text'] ) : ?>
-							<p class="nydla-carousel__text"><?php echo esc_html( $slide['text'] ); ?></p>
+							<p class="nydla-carousel__text"><?php echo esc_html( str_replace( '—', ' - ', (string) $slide['text'] ) ); ?></p>
 						<?php endif; ?>
 						<?php if ( $slide['cta_label'] && $slide['cta_url'] ) : ?>
 							<p class="nydla-carousel__cta">
