@@ -841,6 +841,66 @@ p {
 	text-align: center;
 }
 
+.nydla-media-grid {
+	display: grid;
+	gap: 1.25rem;
+	margin: 1.5rem auto 0;
+	max-width: min(68rem, 100%);
+	text-align: left;
+}
+
+.nydla-media-grid--1 {
+	grid-template-columns: 1fr;
+}
+
+.nydla-media-grid--2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.nydla-media-grid--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nydla-media-card {
+	margin: 0;
+}
+
+.nydla-media-card img {
+	width: 100%;
+	height: auto;
+	display: block;
+	margin: 0;
+	border-radius: 0.75rem;
+	object-fit: cover;
+	aspect-ratio: 4 / 3;
+	background: var(--nydla-mist, #eef1f6);
+}
+
+.nydla-media-card figcaption {
+	margin-top: 0.75rem;
+}
+
+.nydla-media-card figcaption strong {
+	display: block;
+	font-family: var(--nydla-display, Fraunces, Georgia, serif);
+	font-size: 1.1rem;
+	line-height: 1.3;
+}
+
+.nydla-media-card figcaption span {
+	display: block;
+	margin-top: 0.35rem;
+	line-height: 1.45;
+	opacity: 0.85;
+}
+
+@media (max-width: 800px) {
+	.nydla-media-grid--2,
+	.nydla-media-grid--3 {
+		grid-template-columns: 1fr;
+	}
+}
+
 .nydla-band__inner > h2 {
 	max-width: min(48rem, 100%);
 	margin-inline: auto;

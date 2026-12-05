@@ -37,7 +37,7 @@ $show_social  = (bool) nydla_wp_mod( 'nydla_show_social', true );
 	<div class="site-footer__grid">
 		<div class="site-footer__brand">
 			<p class="site-footer__mark">NYDLA</p>
-			<p class="site-footer__tagline"><?php esc_html_e( 'New York and North American Distance Learning Associations — live, learn, work, and play in the clouds.', 'nydla-wordpress' ); ?></p>
+			<p class="site-footer__tagline"><?php esc_html_e( 'New York and North American Distance Learning Associations.', 'nydla-wordpress' ); ?></p>
 			<p class="site-footer__email"><a href="mailto:info@NYDLA.org">info@NYDLA.org</a></p>
 			<p class="site-footer__cta-row">
 				<a class="nydla-btn nydla-btn--amber" href="<?php echo esc_url( nydla_wp_join_utility_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( nydla_wp_join_utility_label() ); ?></a>
