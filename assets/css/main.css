@@ -693,8 +693,8 @@ p {
 	z-index: 0;
 	pointer-events: none;
 	background:
-		linear-gradient(115deg, rgba(11, 18, 32, 0.92) 0%, rgba(11, 18, 32, 0.62) 42%, rgba(11, 18, 32, 0.22) 72%, rgba(11, 18, 32, 0.45) 100%),
-		linear-gradient(180deg, rgba(11, 18, 32, 0.2) 0%, rgba(11, 18, 32, 0.78) 100%);
+		linear-gradient(115deg, rgba(11, 18, 32, 0.78) 0%, rgba(11, 18, 32, 0.42) 46%, rgba(11, 18, 32, 0.12) 74%, rgba(11, 18, 32, 0.38) 100%),
+		linear-gradient(180deg, rgba(11, 18, 32, 0.12) 0%, rgba(11, 18, 32, 0.68) 100%);
 }
 
 .nydla-page-hero__inner {
@@ -829,29 +829,51 @@ p {
 	max-width: var(--nydla-wide);
 	margin-inline: auto;
 	padding-inline: 1.5rem;
-	text-align: center;
+	text-align: left;
 }
 
 .nydla-band__inner > h2 {
 	max-width: min(48rem, 100%);
-	margin-inline: auto;
+	margin-inline: 0;
 }
 
 .nydla-band__inner > .nydla-lead,
 .nydla-band__inner > p:not(.nydla-eyebrow) {
-	max-width: min(44rem, 100%);
-	margin-inline: auto;
+	max-width: min(42rem, 100%);
+	margin-inline: 0;
 }
 
 .nydla-band__inner > ul {
-	display: inline-block;
-	text-align: left;
-	margin: 1.5rem auto 0;
+	margin: 1.5rem 0 0;
 	padding-left: 1.25rem;
+	max-width: min(42rem, 100%);
 }
 
 .nydla-band__inner > p[style*="margin-top"] {
+	margin-inline: 0;
+}
+
+/* Intentional centered hubs (journey, proof, short CTAs) */
+.nydla-band--center .nydla-band__inner {
+	text-align: center;
+}
+
+.nydla-band--center .nydla-band__inner > h2,
+.nydla-band--center .nydla-band__inner > .nydla-lead,
+.nydla-band--center .nydla-band__inner > p:not(.nydla-eyebrow),
+.nydla-band--center .nydla-band__inner > p[style*="margin-top"] {
 	margin-inline: auto;
+}
+
+/* Long letter / article pages: tighter reading rhythm */
+.nydla-band__inner:has(> p:nth-of-type(4)) {
+	max-width: min(46rem, var(--nydla-wide));
+}
+
+.nydla-band__inner:has(> p:nth-of-type(4)) > p {
+	max-width: none;
+	line-height: 1.7;
+	font-size: 1.05rem;
 }
 
 /* Structured layouts keep their own alignment */
@@ -2025,8 +2047,10 @@ p {
 	inset: 0;
 	z-index: 1;
 	pointer-events: none;
-	/* Grey translucent wash — kills brightness so slide copy stays readable */
-	background: rgba(48, 54, 62, 0.52);
+	/* Keep NYC photo visible; darken only enough for white type */
+	background:
+		linear-gradient(105deg, rgba(11, 18, 32, 0.72) 0%, rgba(11, 18, 32, 0.38) 48%, rgba(11, 18, 32, 0.22) 100%),
+		rgba(20, 28, 40, 0.22);
 }
 
 .nydla-carousel__track {
