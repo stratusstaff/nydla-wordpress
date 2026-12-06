@@ -211,7 +211,7 @@ p {
 	display: flex;
 	justify-content: var(--nydla-logo-justify, center);
 	align-items: center;
-	padding: var(--nydla-logo-pad-y, 0.7rem) var(--nydla-space-md) calc(var(--nydla-logo-pad-y, 0.7rem) * 0.35);
+	padding: 0.5rem var(--nydla-space-md) 0.2rem !important;
 	background: var(--nydla-logo-area-bg, #fff);
 	line-height: 0;
 	border: 0;
@@ -240,9 +240,10 @@ p {
 
 .site-logo img {
 	display: block;
-	width: min(var(--nydla-logo-max-w, 16.25rem), 72vw);
+	width: min(var(--nydla-logo-max-w, 15rem), 72vw) !important;
 	height: auto;
-	max-height: var(--nydla-logo-max-h, 2.65rem);
+	/* Win over Customizer inline vars until customizer.php deploys */
+	max-height: 2.625rem !important;
 	object-fit: contain;
 }
 
@@ -666,10 +667,10 @@ p {
 }
 
 .nydla-page-hero--photo {
-	min-height: min(42vh, 22rem);
+	min-height: min(36vh, 20rem);
 	display: flex;
 	align-items: flex-end;
-	padding: 3.25rem 0 2.75rem;
+	padding: 2.75rem 0 2.35rem;
 }
 
 .nydla-page-hero__bg {
@@ -3063,8 +3064,10 @@ html.nydla-lightbox-open {
 .nydla-podcast-episode__banner img {
 	width: 100%;
 	height: auto;
-	aspect-ratio: 744 / 318;
-	object-fit: cover;
+	max-height: min(28vh, 16rem);
+	aspect-ratio: auto;
+	object-fit: contain;
+	object-position: center;
 	background: var(--nydla-navy);
 }
 

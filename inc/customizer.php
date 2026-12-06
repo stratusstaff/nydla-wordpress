@@ -64,13 +64,13 @@ function nydla_wp_customize_register( $wp_customize ) {
 	$brand_controls = array(
 		'nydla_logo_max_height'  => array(
 			'label'   => __( 'Logo max height (px)', 'nydla-wordpress' ),
-			'default' => 46,
+			'default' => 42,
 			'type'    => 'number',
 			'input_attrs' => array( 'min' => 28, 'max' => 160, 'step' => 1 ),
 		),
 		'nydla_logo_max_width'   => array(
 			'label'   => __( 'Logo max width (px)', 'nydla-wordpress' ),
-			'default' => 260,
+			'default' => 240,
 			'type'    => 'number',
 			'input_attrs' => array( 'min' => 80, 'max' => 640, 'step' => 1 ),
 		),
@@ -86,7 +86,7 @@ function nydla_wp_customize_register( $wp_customize ) {
 		),
 		'nydla_logo_area_pad_y'  => array(
 			'label'   => __( 'Logo area vertical padding (px)', 'nydla-wordpress' ),
-			'default' => 10,
+			'default' => 8,
 			'type'    => 'number',
 			'input_attrs' => array( 'min' => 4, 'max' => 64, 'step' => 1 ),
 		),
@@ -325,9 +325,9 @@ function nydla_wp_customizer_css() {
 	$foot_ac = nydla_wp_mod( 'nydla_footer_accent', '#c9852a' );
 
 	/* Cap logo chrome so the sticky header stays compact sitewide. */
-	$logo_h   = min( 48, max( 36, (int) nydla_wp_mod( 'nydla_logo_max_height', 46 ) ) );
-	$logo_w   = min( 280, max( 180, (int) nydla_wp_mod( 'nydla_logo_max_width', 260 ) ) );
-	$logo_pad = min( 12, max( 6, (int) nydla_wp_mod( 'nydla_logo_area_pad_y', 10 ) ) );
+	$logo_h   = min( 44, max( 34, (int) nydla_wp_mod( 'nydla_logo_max_height', 42 ) ) );
+	$logo_w   = min( 260, max( 170, (int) nydla_wp_mod( 'nydla_logo_max_width', 240 ) ) );
+	$logo_pad = min( 10, max( 4, (int) nydla_wp_mod( 'nydla_logo_area_pad_y', 8 ) ) );
 	$logo_bg  = nydla_wp_mod( 'nydla_logo_area_bg', '#ffffff' );
 	$align    = nydla_wp_mod( 'nydla_logo_align', 'center' );
 	$justify  = 'center';
