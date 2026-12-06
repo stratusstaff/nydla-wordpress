@@ -211,7 +211,7 @@ p {
 	display: flex;
 	justify-content: var(--nydla-logo-justify, center);
 	align-items: center;
-	padding: var(--nydla-logo-pad-y, 1.15rem) var(--nydla-space-md) calc(var(--nydla-logo-pad-y, 1.15rem) * 0.45);
+	padding: var(--nydla-logo-pad-y, 0.7rem) var(--nydla-space-md) calc(var(--nydla-logo-pad-y, 0.7rem) * 0.35);
 	background: var(--nydla-logo-area-bg, #fff);
 	line-height: 0;
 	border: 0;
@@ -240,9 +240,9 @@ p {
 
 .site-logo img {
 	display: block;
-	width: min(var(--nydla-logo-max-w, 22rem), 80vw);
+	width: min(var(--nydla-logo-max-w, 16.25rem), 72vw);
 	height: auto;
-	max-height: var(--nydla-logo-max-h, 3.85rem);
+	max-height: var(--nydla-logo-max-h, 2.65rem);
 	object-fit: contain;
 }
 
@@ -257,8 +257,8 @@ p {
 .site-header__nav-inner {
 	max-width: var(--nydla-wide);
 	margin-inline: auto;
-	padding: 0 var(--nydla-space-md) 0.75rem;
-	min-height: 2.5rem;
+	padding: 0 var(--nydla-space-md) 0.45rem;
+	min-height: 2.25rem;
 	display: grid;
 	grid-template-columns: 1fr auto 1fr;
 	align-items: center;
@@ -666,10 +666,10 @@ p {
 }
 
 .nydla-page-hero--photo {
-	min-height: min(78vh, 38rem);
+	min-height: min(42vh, 22rem);
 	display: flex;
 	align-items: flex-end;
-	padding: 7rem 0 4.75rem;
+	padding: 3.25rem 0 2.75rem;
 }
 
 .nydla-page-hero__bg {
@@ -692,10 +692,10 @@ p {
 	inset: 0;
 	z-index: 0;
 	pointer-events: none;
-	/* Even vignette — composition is centered, not left-rail */
+	/* Lighter vignette so the photo still reads as photography, not a black slab */
 	background:
-		radial-gradient(ellipse 85% 70% at 50% 55%, rgba(11, 18, 32, 0.28) 0%, rgba(11, 18, 32, 0.55) 55%, rgba(11, 18, 32, 0.72) 100%),
-		linear-gradient(180deg, rgba(11, 18, 32, 0.22) 0%, rgba(11, 18, 32, 0.62) 100%);
+		radial-gradient(ellipse 90% 75% at 50% 45%, rgba(11, 18, 32, 0.12) 0%, rgba(11, 18, 32, 0.38) 58%, rgba(11, 18, 32, 0.58) 100%),
+		linear-gradient(180deg, rgba(11, 18, 32, 0.12) 0%, rgba(11, 18, 32, 0.48) 100%);
 }
 
 .nydla-page-hero__inner {
@@ -723,10 +723,10 @@ p {
 
 .nydla-page-hero--photo h1 {
 	margin-inline: auto;
-	font-size: clamp(2.9rem, 6.5vw, 4.6rem);
-	line-height: 1.02;
-	letter-spacing: -0.03em;
-	text-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+	font-size: clamp(2.35rem, 5vw, 3.6rem);
+	line-height: 1.14;
+	letter-spacing: -0.02em;
+	text-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
 }
 
 .nydla-page-hero--photo .nydla-eyebrow,
@@ -1486,6 +1486,7 @@ html.nydla-lightbox-open {
 
 .nydla-contact-layout__form .nydla-lead {
 	margin-bottom: 1.35rem;
+	line-height: 1.55;
 }
 
 .nydla-contact-layout__form .hlb-form-wrap {
@@ -1569,9 +1570,10 @@ html.nydla-lightbox-open {
 	width: 100%;
 	height: auto;
 	display: block;
+	max-height: min(42vh, 22rem);
 	aspect-ratio: 1600 / 617;
-	object-fit: contain;
-	object-position: center;
+	object-fit: cover;
+	object-position: center 30%;
 	background: #1a1a1a;
 }
 
@@ -1923,7 +1925,8 @@ html.nydla-lightbox-open {
 /* Home hero — full-bleed skyline */
 .nydla-hero {
 	position: relative;
-	min-height: min(88vh, 52rem);
+	min-height: min(52vh, 28rem);
+	max-height: min(62vh, 34rem);
 	display: grid;
 	align-items: end;
 	color: var(--nydla-white);
@@ -1963,7 +1966,7 @@ html.nydla-lightbox-open {
 	font-size: clamp(2.75rem, 8vw, 5.5rem);
 	font-weight: 600;
 	letter-spacing: -0.02em;
-	line-height: 0.95;
+	line-height: 1.05;
 	margin: 0 0 0.4em;
 	color: var(--nydla-white);
 }
@@ -1997,7 +2000,7 @@ html.nydla-lightbox-open {
 .nydla-mission__quote {
 	font-family: var(--nydla-font-display);
 	font-size: clamp(1.45rem, 3vw, 2.15rem);
-	line-height: 1.3;
+	line-height: 1.42;
 	max-width: 36rem;
 	margin: 0 0 0.65rem;
 	color: var(--nydla-ink);
@@ -2421,8 +2424,8 @@ html.nydla-lightbox-open {
 	color: var(--nydla-white);
 	overflow: hidden;
 	background: var(--nydla-ink);
-	/* ~60% of prior min(88vh, 46rem) */
-	min-height: min(53vh, 28rem);
+	min-height: min(40vh, 22rem);
+	max-height: min(52vh, 28rem);
 	width: 100%;
 	max-width: 100%;
 }
@@ -2446,10 +2449,10 @@ html.nydla-lightbox-open {
 	inset: 0;
 	z-index: 1;
 	pointer-events: none;
-	/* Keep NYC photo visible; darken only enough for white type */
+	/* Keep the photo readable; do not crush it into a navy slab */
 	background:
-		linear-gradient(105deg, rgba(11, 18, 32, 0.72) 0%, rgba(11, 18, 32, 0.38) 48%, rgba(11, 18, 32, 0.22) 100%),
-		rgba(20, 28, 40, 0.22);
+		linear-gradient(105deg, rgba(11, 18, 32, 0.55) 0%, rgba(11, 18, 32, 0.28) 48%, rgba(11, 18, 32, 0.16) 100%),
+		rgba(20, 28, 40, 0.12);
 }
 
 .nydla-carousel__track {
@@ -2466,7 +2469,8 @@ html.nydla-lightbox-open {
 	flex: 0 0 100%;
 	width: 100%;
 	max-width: 100%;
-	min-height: min(53vh, 28rem);
+	min-height: min(40vh, 22rem);
+	max-height: min(52vh, 28rem);
 	display: grid;
 	align-items: end;
 	justify-items: stretch;
@@ -2505,11 +2509,11 @@ html.nydla-lightbox-open {
 
 .nydla-carousel__brand {
 	font-family: var(--nydla-font-display);
-	font-size: clamp(2.6rem, 7vw, 5rem);
+	font-size: clamp(1.85rem, 4.2vw, 3rem);
 	font-weight: 600;
 	letter-spacing: -0.02em;
-	line-height: 0.95;
-	margin: 0 0 0.35em;
+	line-height: 1.15;
+	margin: 0 0 0.4em;
 	color: var(--nydla-white);
 	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
 }
@@ -3044,7 +3048,8 @@ html.nydla-lightbox-open {
 
 /* Podcast episode template — copy this layout for each guest. */
 .nydla-podcast-episode__hero {
-	padding: 3.25rem 0 2.75rem;
+	min-height: min(34vh, 18rem);
+	padding: 2.5rem 0 2.15rem;
 }
 
 .nydla-podcast-episode__hero .nydla-btn {
@@ -4177,8 +4182,9 @@ html.nydla-lightbox-open {
 
 @media (max-width: 900px) {
 	.nydla-page-hero--photo {
-		min-height: min(68vh, 30rem);
+		min-height: min(36vh, 18rem);
 		align-items: flex-end;
+		padding: 2.5rem 0 2rem;
 	}
 
 	.nydla-page-hero--photo .nydla-page-hero__inner {
