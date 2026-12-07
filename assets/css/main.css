@@ -3359,27 +3359,30 @@ html.nydla-lightbox-open {
 
 .nydla-sponsor-page__stats {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1.5rem 2rem;
+	grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+	gap: 1.75rem 2rem;
 	list-style: none;
 	padding: 0;
-	margin: 0 auto 2.25rem;
-	max-width: 46rem;
+	margin: 0 auto 2.75rem;
+	max-width: min(64rem, 100%);
+	text-align: center;
 }
 
 .nydla-sponsor-page__stats li {
 	margin: 0;
+	min-width: 0;
 	text-align: center;
 }
 
 .nydla-sponsor-page__stats strong {
 	display: block;
 	font-family: var(--nydla-font-display);
-	font-size: clamp(1.85rem, 3vw, 2.75rem);
+	font-size: clamp(1.55rem, 2.2vw, 2.35rem);
 	font-weight: 600;
-	line-height: 1.05;
+	line-height: 1.15;
 	color: #fff;
-	white-space: nowrap;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
 .nydla-sponsor-page__stats span {
@@ -3750,7 +3753,6 @@ html.nydla-lightbox-open {
 	.nydla-sponsor-page__cards,
 	.nydla-sponsor-page__cards:has(> :nth-child(2):last-child),
 	.nydla-sponsor-page__video-wrap:has(.nydla-sponsor-page__video:nth-of-type(3)),
-	.nydla-sponsor-page__stats,
 	.nydla-sponsor-page__quotes,
 	.nydla-sponsor-page__docs {
 		grid-template-columns: 1fr;
