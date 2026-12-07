@@ -1276,10 +1276,10 @@ html.nydla-lightbox-open {
 	font-size: 1.05rem;
 }
 
-/* Structured layouts keep their own alignment */
+/* Structured layouts keep their own alignment.
+   Sponsor CTA stays centered (heading + button); do not force it left. */
 .nydla-band__inner.nydla-sponsor-page,
 .nydla-band__inner.nydla-contact-layout,
-.nydla-band__inner.nydla-sponsor-page__cta,
 .nydla-band__inner.nydla-sponsor-page__form,
 .nydla-join-access__inner,
 .nydla-join-network__inner,
@@ -3393,7 +3393,7 @@ html.nydla-lightbox-open {
 }
 
 .nydla-sponsor-page__cta {
-	text-align: center;
+	text-align: center !important;
 }
 
 .nydla-sponsor-page__cta h2 {
@@ -3416,6 +3416,14 @@ html.nydla-lightbox-open {
 	margin: 0 auto 1.25rem;
 	max-width: 34rem;
 	color: rgba(255, 255, 255, 0.82);
+}
+
+/* Bare CTA links (not wrapped in a flex <p>) must sit under the centered copy */
+.nydla-sponsor-page__cta > .nydla-btn,
+.nydla-band--navy .nydla-band__inner > .nydla-btn {
+	display: inline-flex;
+	margin-top: 0.25rem;
+	margin-inline: 0.35rem;
 }
 
 .nydla-sponsor-page__benefits {
